@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evacuation Route</title>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link rel="stylesheet"  href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+<body>
+    <div id="map" style="width: 600px; height: 400px;"></div>
+    <script>
+        const map = L.map('map').setView([52.2296756, 21.0122287], 13);
+
+        L.titleLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attestation: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        async function getRoute() {
+            const response = await fetch('/api/evac/route?startLat=52.2296756&startLon=21.0122287&endLat=52.406374&endLon=16.9251681');
+            const route = await response.json();
+
+            const coordinates = route.coordinates;
+            const latLngs = coordinates.map(coord => [coord.y, coord.x]);
+
+            L.polyline(latLngs, {color: 'blue'}).addTo(map);
+        }
+
+        getRoute();
+    </script>
+
+</body>
+</html>
